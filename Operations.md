@@ -44,7 +44,7 @@ CSV 下载：`GET /api/report/csv`（明细行 + 汇总行）。
 ### Docker Compose（全新部署）
 
 ```bash
-cd rag-evaluation-service
+cd rag-evaluation-service-v2
 docker-compose up -d --build
 ```
 

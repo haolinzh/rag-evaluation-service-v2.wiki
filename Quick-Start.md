@@ -28,7 +28,7 @@ cp .env.example .env
 ## 3. 一键启动
 
 ```bash
-cd rag-evaluation-service
+cd rag-evaluation-service-v2
 docker-compose up -d --build
 ```
 

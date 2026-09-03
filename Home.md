@@ -2,12 +2,11 @@
 
 企业级 RAG（检索增强生成）问答与评测系统。在检索、安全、权限、评测、运维五个维度对传统 RAG 做了工程化加固，并支持 **Workflow / Agent 双对话模式**。
 
-> 本仓库是 [rag-evaluation-service](https://github.com/haolinzh/rag-evaluation-service) 的 v2 迭代版，在原 case study 交付版本基础上继续演进。
-> 交付基线：tag [`v1.0-delivery`](https://github.com/haolinzh/rag-evaluation-service-v2/tree/v1.0-delivery)（commit `d29e8eb`），后续功能迭代在 `main` 分支进行。
+> RAG + generative AI evaluation service: hybrid retrieval (ES + pgvector + RRF), safety gate, PII redaction, semantic cache, ops metrics report
 
 ## 项目核心介绍
 
-`rag-evaluation-service-v2` 是一套面向企业知识库的 RAG 问答与评测系统，把「文档入库 → 混合检索 → 安全生成 → 质量评测」串成一条可落地、可度量、可运维的闭环。它沿原 [rag-evaluation-service](https://github.com/haolinzh/rag-evaluation-service)（v1 case study 交付版）的工程化方向继续演进，重点补齐四个维度的能力：
+`rag-evaluation-service-v2` 是一套面向企业知识库的 RAG 问答与评测系统，把「文档入库 → 混合检索 → 安全生成 → 质量评测」串成一条可落地、可度量、可运维的闭环，重点补齐四个维度的能力：
 
 | 维度 | 内容 |
 |---|---|
@@ -15,8 +14,6 @@
 | **安全合规** | 四级安全闸门 + PII 脱敏 + RBAC 权限与文档可见性隔离 |
 | **评测反馈** | 一键三模式横向对比 + 5 项质量指标 + LLM-as-Judge |
 | **可运维** | 运行时热配置 + 语义缓存 + 请求日志 + 运维指标面板 |
-
-> 因此当前是**两个独立项目**：[`rag-evaluation-service`](https://github.com/haolinzh/rag-evaluation-service)（v1）停在 case study 交付基线 `v1.0-delivery`（commit `d29e8eb`）；本仓库 `rag-evaluation-service-v2`（v2）在 `main` 分支持续迭代。
 
 ## 一句话定位
 

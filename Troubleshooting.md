@@ -42,7 +42,7 @@
 | 症状 | 排查 |
 |---|---|
 | 扫描件 chunk 数为 0 | 仅文本层为空的 PDF 才走 OCR，确认 `ocr.enabled=true` |
-| OCR 出来是英文乱码 | 语言包未生效：`docker exec rag-evaluation-service-backend-1 tesseract --list-langs` 应有 `chi_sim` |
+| OCR 出来是英文乱码 | 语言包未生效：`docker exec rag-evaluation-service-v2-backend-1 tesseract --list-langs` 应有 `chi_sim` |
 | `source_type` 仍是 `digital` | 走了文本提取而非 OCR 分支，确认 PDF 确实无文本层 |
 
 ## 6. 常用定位命令
