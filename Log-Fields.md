@@ -13,6 +13,7 @@
 | `sessionId` | string | 会话 ID，未传时后端自动生成 UUID |
 | `createdAt` | datetime | 写入时间 |
 | `question` | string | 用户问题，**已 PII 脱敏** |
+| `rewrittenQuery` | string | 多轮查询改写后的检索 query；首轮 / 未改写 / agent 模式为 `null` |
 | `answer` | string | 生成的回答；`error` 状态为 `null` |
 | `model` | string | 对话模型：workflow 为 `dashscope.chat-model`；agent 为 `agent.model` |
 | `retrievalMode` | string | `vector` / `hybrid` / `hybrid-rerank` |
@@ -65,6 +66,7 @@ piiRedactions, chunksRetrieved, maxChunkScore, answerCompliance
   "sessionId": "test-1",
   "createdAt": "2026-08-13T19:58:12",
   "question": "什么是 RAG？",
+  "rewrittenQuery": null,
   "answer": "RAG 即检索增强生成……",
   "model": "qwen-turbo",
   "retrievalMode": "hybrid",

@@ -2,7 +2,7 @@
 
 企业级 RAG（检索增强生成）问答与评测系统。在检索、安全、权限、评测、运维五个维度对传统 RAG 做了工程化加固，并支持 **Workflow / Agent 双对话模式**。
 
-> 本仓库是 [rag-evaluation-service](https://github.com/haolinzh/rag-evaluation-service) 的 v2 迭代版。交付基线 `v1.0-delivery`，首个正式版本 **v2.0.0**（2026-09-01）。
+> 本仓库是 [rag-evaluation-service](https://github.com/haolinzh/rag-evaluation-service) 的 v2 迭代版。交付基线 `v1.0-delivery`，首个正式版本 **v2.0.0**（2026-09-01），当前版本 **v2.0.1**（2026-09-03）。
 
 ## 一句话定位
 
@@ -20,6 +20,9 @@
 | **PII 脱敏** | 身份证 / 手机号 / 邮箱中段星号掩码 |
 | **RBAC** | 用户-角色-权限三层模型 + 文档四档可见性 + BCrypt / Bearer Token 无状态鉴权 |
 | **语义缓存** | Redis 缓存归一化问题，命中直接返回，降本提速 |
+| **多轮查询改写** | 检索前结合历史把「它 / 这个」等指代改写成独立可检索 query（运行时开关，失败自动回退） |
+| **上下文检索** | embedding 拼「文件名 + 章节」前缀 + 跨 chunk 章节追踪，提升语义召回（默认开） |
+| **Demo 一键初始化** | 配置页一键完成「入库演示文档 → 创建 RBAC → 触发测评」，幂等可重复 |
 | **一键评测** | 三模式横向对比 + 5 项质量指标 + LLM-as-Judge，SSE 实时进度 |
 | **运行时热配置** | 检索 / 模型 / 安全 / 缓存参数免重启热更新 |
 | **流式输出** | 思考过程 + 回答 SSE 逐 token 返回 |

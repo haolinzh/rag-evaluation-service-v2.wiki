@@ -57,7 +57,7 @@ docker-compose up -d --build
 ```bash
 # 需 JDK 17 编译
 JAVA_HOME=/path/to/temurin-17 mvn -q -o clean package -DskipTests
-docker cp backend/target/rag-evaluation-service-2.0.0.jar rag-evaluation-service-v2-backend-1:/app/app.jar \
+docker cp backend/target/rag-evaluation-service-2.0.1.jar rag-evaluation-service-v2-backend-1:/app/app.jar \
   && docker restart rag-evaluation-service-v2-backend-1
 ```
 

@@ -17,6 +17,7 @@ flowchart LR
 
     subgraph Core[核心服务]
         CHAT[ChatService / AgentService<br/>workflow 与 agent 双模式]
+        QRW[QueryRewriteService<br/>多轮查询改写]
         RET[RetrievalService<br/>混合检索 RRF]
         SAFE[SafetyService<br/>四级安全闸门]
         PII[PIIRedactionService<br/>PII 脱敏]
@@ -31,6 +32,7 @@ flowchart LR
     RET --> PG[(PostgreSQL 16<br/>pgvector)]
     RET --> ES[(Elasticsearch 8.13<br/>BM25 + dense_vector)]
     CACHE --> RD[(Redis 7<br/>语义缓存 + Web 缓存)]
+    QRW --> LLM
     LLM --> DS[DashScope 百炼<br/>qwen / embedding / rerank]
     WEB --> BO[Bocha 联网搜索]
 
@@ -41,7 +43,7 @@ flowchart LR
 
 **Workflow 模式**：
 
-请求 → 加载历史 → 混合检索（ES 关键词 + 向量语义并行召回 → RRF 融合 → 可选 `qwen3-rerank` 精排）→ 安全闸门（注入防御 / 关键词黑名单 / 相似度阈值 / 越界检测）→ 语义缓存命中则直返 → LLM 生成 → PII 脱敏 → 落库 + 指标。
+请求 → 加载历史 → 多轮查询改写（有历史时）→ 混合检索（ES 关键词 + 向量语义并行召回 → RRF 融合 → 可选 `qwen3-rerank` 精排）→ 安全闸门（注入防御 / 关键词黑名单 / 相似度阈值 / 越界检测）→ 语义缓存命中则直返 → LLM 生成 → PII 脱敏 → 落库 + 指标。
 
 **Agent 模式**：
 
@@ -112,3 +114,9 @@ flowchart LR
 * **决策**：5 项规则指标 + 可选 LLM-as-Judge，三检索模式横向对比。
 * **为什么**：规则指标可复现、零成本、可自动化回归；LLM 评测覆盖规则难量化的语义维度。
 * **代价**：LLM-as-Judge 引入额外 API 成本与裁判模型偏差；结果持久化增加存储与 UI 复杂度。
+
+### 11. 多轮查询改写 + 上下文检索（v2.0.1）
+
+* **决策**：多轮对话检索前先让 LLM 把「它 / 这个」等指代改写成独立 query（仅多轮触发、开关可回退，失败自动回退原问题）；embedding 输入拼「文件名 + 章节」前缀（Contextual Retrieval）+ 跨 chunk 章节追踪。
+* **为什么**：指代 query 召回不到任何内容；孤立 chunk 缺语境与章节，语义向量质量差（章节元数据大量为 null）。
+* **代价**：多轮每次多一次 LLM 调用（约 0.5~1s）；embedding 文本变化需全量重建索引。两个特性互相独立，可单独回退。

@@ -71,6 +71,12 @@
 | `GET` | `/api/evaluation/status` | 是否正在评测 |
 | `POST` | `/api/evaluation/cancel` | 取消后台评测 |
 
+## Demo
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| `POST` | `/api/demo/init` | 一键初始化演示数据（SSE：入库演示文档 → 创建 RBAC → 触发测评，`config:edit`） |
+
 ## 问答示例
 
 ```bash

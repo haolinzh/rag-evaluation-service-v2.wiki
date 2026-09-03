@@ -45,6 +45,11 @@ retrieval:
 
 均可在「系统配置」页热更新。
 
+## 检索增强（v2.0.1）
+
+* **多轮查询改写（Query Rewrite）**：多轮对话检索前，用 LLM 结合历史把「它 / 这个」等指代改写成独立 query；仅在有历史且开关开启时触发，失败自动回退原始问题。开关 `retrieval.query-rewrite-enabled`（默认开）。
+* **上下文检索（Contextual Retrieval）**：embedding 时给 chunk 拼「文件名 + 章节」前缀 + 跨 chunk 章节追踪（修复章节元数据缺失），让向量携带语境；只改 embedding 输入，`content` 字段不变。开关 `retrieval.contextual-retrieval-enabled`（默认开），改动后需重建向量索引。
+
 ## PDF Chunk 策略
 
 针对三种语料类型分别处理：

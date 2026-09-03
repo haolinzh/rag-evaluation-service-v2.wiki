@@ -54,3 +54,4 @@
 4. **降低 `rerank-candidates`**（20 → 10）：精排 token 减半。
 5. **降低 `recall-size-multiplier` 与 `top-k`**：缩小上下文，减少 prompt token。
 6. **短上下文历史**（`history.limit=10`）：控制注入历史轮数。
+7. **多轮查询改写**（`retrieval.query-rewrite-enabled`）：多轮场景每次追问会多一次改写 LLM 调用，成本敏感时可关闭（默认开）。
